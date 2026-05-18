@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-eco-ink font-sans antialiased;
+    background-image: radial-gradient(1100px 700px at -10% -10%, rgba(111, 207, 151, 0.18), transparent 60%),
+      radial-gradient(900px 600px at 110% 10%, rgba(168, 224, 189, 0.22), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: #6fcf97;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/60 shadow-glass;
+  }
+  .glass-tinted {
+    @apply bg-eco-mint/60 backdrop-blur-md border border-white/60 shadow-glass;
+  }
+  .section-pad {
+    @apply px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24;
+  }
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+  .heading-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-eco-leaf;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 transition-all shadow-soft hover:shadow-hover focus:outline-none focus:ring-4 focus:ring-primary/30;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 text-eco-leaf hover:bg-eco-mint font-semibold px-6 py-3 transition-all focus:outline-none focus:ring-4 focus:ring-primary/20;
+  }
+  .input {
+    @apply w-full rounded-xl border border-eco-sage bg-white/80 px-4 py-3 text-eco-ink placeholder-eco-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition;
+  }
+  .label {
+    @apply block text-sm font-semibold text-eco-ink mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-eco-mint text-eco-leaf text-xs font-semibold px-3 py-1;
+  }
+  .skeleton {
+    @apply animate-shimmer rounded-md bg-gradient-to-r from-eco-mint via-eco-sage to-eco-mint bg-[length:400px_100%];
+  }
+}
+
+/* Hide scrollbars on horizontal helpers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
